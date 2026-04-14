@@ -1,0 +1,53 @@
+{% extends 'basic.html' %}
+{% load static %}
+
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<section class="text-gray-400 bg-gray-900 body-font">
+  <div class="container px-5 py-16 mx-auto">
+
+    <a href="{% url 'home' %}" class="text-indigo-400 hover:text-indigo-300 mb-8 inline-block">← Back</a>
+
+    <div class="lg:flex lg:gap-12">
+
+      <div class="lg:w-1/2">
+        <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full rounded-lg object-cover mb-4">
+        <div class="flex gap-4">
+          {% if item.image2 %}
+            <img src="{{ item.image2.url }}" alt="{{ item.title }}" class="w-1/2 rounded-lg object-cover">
+          {% endif %}
+          {% if item.image3 %}
+            <img src="{{ item.image3.url }}" alt="{{ item.title }}" class="w-1/2 rounded-lg object-cover">
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="lg:w-1/2 mt-8 lg:mt-0">
+        <h3 class="text-gray-500 text-xs tracking-widest title-font mb-1 uppercase">{{ item.Brand }}</h3>
+        <h1 class="text-white text-3xl title-font font-medium mb-4">{{ item.title }}</h1>
+
+        <p class="leading-relaxed mb-6">{{ item.description }}</p>
+
+        <div class="mb-4">
+          <span class="text-white font-medium mr-3">Sizes:</span>
+          {% for s in item.size.all %}
+            <span class="border border-gray-700 text-gray-400 px-3 py-1 rounded mr-2 text-sm">{{ s }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="mb-6">
+          <span class="text-white font-medium mr-3">Colors:</span>
+          {% for c in item.color.all %}
+            <span class="border border-gray-700 text-gray-400 px-3 py-1 rounded mr-2 text-sm">{{ c }}</span>
+          {% endfor %}
+        </div>
+
+        <button class="flex text-white bg-indigo-500 border-0 py-2 px-8 focus:outline-none hover:bg-indigo-600 rounded text-lg">
+          Buy
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
